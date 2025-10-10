@@ -46,7 +46,7 @@ Welcome to the Unofficial Full Sail Alumni Network. The core mission of this spa
 - [x] Create basic authentication system with JWT tokens
 - [x] Develop core frontend components (React/Vite)
 - [x] Implement basic CRUD operations for user profiles
-- [x] Deploy to free hosting platform (Render/Netlify)
+- [x] Deploy to free hosting platform (Heroku)
 - [x] Set up CI/CD pipeline for automated deployments
 
 #### 2. Integrate TechTalk Members
@@ -163,13 +163,13 @@ Welcome to the Unofficial Full Sail Alumni Network. The core mission of this spa
 
 - [x] Scope and complete project MVP locally
 - [x] Deploy project MVP at low to no cost
-- [ ] Build project structure and roadmap
-- [ ] Define business rules for contributions on GitHub
-- [ ] Prepare GitHub environment for contributions
+- [x] Build project structure and roadmap
+- [x] Define business rules for contributions on GitHub
+- [x] Prepare GitHub environment for contributions
 - [ ] Invite initial TechTalk contributions as process stress test
 - [ ] Open project contributions for all of TechTalk
 - [ ] Allow project to mature until all feature milestones are completed
-- [ ] Finalize deployment to AWS cloud
+- [ ] Finalize deployment to Heroku (not AWS as initially planned)
 
 ## Contribution Guidelines
 
@@ -179,44 +179,53 @@ Welcome to the Full Sail Alumni Network project! We're excited to have full stac
 
 #### Prerequisites
 
-- Node.js 18+ and npm/yarn
+- Node.js 20.x and npm 8.0.0+ (as specified in package.json engines)
 - MongoDB Atlas account (free tier)
 - Git and GitHub account
 - Code editor (VS Code recommended)
-- Basic understanding of MERN stack (MongoDB, Express, React, Node.js)
+- Basic understanding of MERN stack with Material-UI
+- Google Developer Console account (for OAuth setup)
 
 #### Development Environment Setup
 
 1. Fork the repository on GitHub
 2. Clone your fork locally: `git clone https://github.com/yourusername/Tech-Talk.git`
-3. Install dependencies:
+3. Install all dependencies:
 
    ```bash
-   # Server dependencies
-   cd server && npm install
-   # Client dependencies
-   cd ../client && npm install
+   # Install root dependencies and both client/server
+   npm run install:all
    ```
 
-4. Copy environment files and configure your local settings
-5. Start development servers:
+4. Copy environment files and configure your local settings:
+   - Create `.env` in server directory with MongoDB URI, JWT secrets, Google OAuth credentials
+   - Configure any client-side environment variables if needed
+5. Start development servers (both client and server concurrently):
 
    ```bash
-   # Terminal 1 - Server
+   # Starts both client and server in development mode
    npm run dev
-   # Terminal 2 - Client
-   cd client && npm run dev
+   ```
+
+   Or start them separately:
+
+   ```bash
+   # Terminal 1 - Server only
+   npm run server:dev
+   # Terminal 2 - Client only  
+   npm run client:dev
    ```
 
 ### Code Standards
 
 #### Technology Stack
 
-- **Frontend**: React 18+, Vite, TailwindCSS, React Router
-- **Backend**: Node.js, Express.js, Mongoose ODM
+- **Frontend**: React 19+, Vite, TailwindCSS, Material-UI (MUI), React Router, React Query
+- **Backend**: Node.js 20.x, Express.js, Mongoose ODM, Passport.js
 - **Database**: MongoDB Atlas
-- **Authentication**: JWT with refresh tokens
-- **Deployment**: Render (backend), Netlify (frontend)
+- **Authentication**: JWT with refresh tokens, Google OAuth2.0, Passport strategies
+- **Deployment**: Heroku (full-stack deployment)
+- **Additional Libraries**: Axios, Helmet, CORS, Express Rate Limit, Bcrypt
 
 #### Code Style Guidelines
 
@@ -226,16 +235,21 @@ Welcome to the Full Sail Alumni Network project! We're excited to have full stac
   - Components: PascalCase (e.g., `UserProfile.jsx`)
   - Utilities: camelCase (e.g., `authHelpers.js`)
   - Constants: UPPER_SNAKE_CASE (e.g., `API_ENDPOINTS.js`)
-- **CSS**: Use TailwindCSS utility classes, minimal custom CSS
+- **CSS**: Use Material-UI components primarily, TailwindCSS for utility classes, minimal custom CSS
 - **API**: RESTful conventions with clear endpoint naming
 
 #### Code Quality Requirements
 
-- **ESLint**: All code must pass linting checks
+- **ESLint**: All code must pass linting checks (configured for both client and server)
+- **Testing**: Write unit tests using Vitest for both frontend and backend
 - **Comments**: Document complex logic and API endpoints
 - **Error Handling**: Implement proper try-catch blocks and user-friendly error messages
-- **Security**: Validate all inputs, sanitize data, use environment variables for secrets
-- **Testing**: Write unit tests for utilities and integration tests for API endpoints
+- **Security**:
+  - Use Helmet for security headers
+  - Implement rate limiting with express-rate-limit
+  - Validate all inputs with express-validator
+  - Use bcryptjs for password hashing
+  - Store secrets in environment variables
 
 ### Contribution Workflow
 
@@ -309,18 +323,23 @@ type(scope): description
 #### Frontend Development
 
 - Use React hooks appropriately (useState, useEffect, useContext)
+- Leverage Material-UI components for consistent design system
+- Use React Query for server state management and caching
 - Implement proper loading states and error boundaries
-- Follow accessibility guidelines (ARIA labels, semantic HTML)
+- Follow accessibility guidelines (Material-UI provides good defaults)
 - Optimize components for performance (memo, callback, useMemo)
-- Use TypeScript for complex components (gradual adoption)
+- Use TypeScript for complex components (gradual adoption planned)
 
 #### Backend Development
 
-- Implement proper middleware for authentication and validation
-- Use async/await for asynchronous operations
-- Implement comprehensive error handling
+- Use Passport.js for authentication strategies (JWT, Google OAuth)
+- Implement proper middleware for security (Helmet, CORS, rate limiting)
+- Use express-validator for input validation
+- Implement comprehensive error handling with proper HTTP status codes
 - Follow RESTful API design principles
-- Use MongoDB transactions for complex operations
+- Use async/await for asynchronous operations
+- Implement MongoDB transactions for complex operations
+- Use proper session management with express-session
 
 #### Database Design
 
