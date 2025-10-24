@@ -78,7 +78,7 @@ const theme = createTheme({
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 60 * 1000, 
+      staleTime: 60 * 1000,
     },
   },
 });
@@ -89,7 +89,7 @@ function App() {
         <CssBaseline />
         <AuthProvider>
           <Router>
-            <div id="root" className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 relative overflow-hidden">
+            <div id="root" className="xl:my-12 min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 relative overflow-hidden">
               {}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-cyan-400/20 to-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
